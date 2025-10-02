@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/style.css">
+  <title>Mon Blog</title>
+</head>
+<body>
+  <a href="/login">Connexion</a>
+  <h1>Bienvenue sur mon blog</h1>
+  <a href="/new">➕ Nouvel article</a>
+  <ul>
+  <% articles.forEach(article => { %>
+    <li>
+      <a href="/article/<%= article.id %>"><%= article.title %></a>
+      <a href="/edit/<%= article.id %>">✏️ Modifier</a>
+      <a href="/delete/<%= article.id %>" onclick="return confirm('Supprimer cet article ?')">🗑 Supprimer</a>
+    </li>
+  <% }) %>
+</ul>
+
+</body>
+</html>

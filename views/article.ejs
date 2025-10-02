@@ -1,0 +1,46 @@
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/style.css">
+  <title><%= article.title %></title>
+</head>
+<body>
+  <h1><%= article.title %></h1>
+  <p><%= article.content %></p>
+
+  
+  <a href="/">⬅ Retour</a>
+  <a href="/edit/<%= article.id %>">✏️ Modifier</a>
+  <a href="/delete/<%= article.id %>" onclick="return confirm('Supprimer cet article ?')">🗑 Supprimer</a>
+
+  <hr>
+
+  <h2>Commentaires</h2>
+  <% if (article.comments && article.comments.length > 0) { %>
+    <ul>
+      <% article.comments.forEach(comment => { %>
+        <li>
+          <strong><%= comment.author %></strong> (<%= comment.date %>) :
+          <p><%= comment.text %></p>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p>Aucun commentaire pour l’instant.</p>
+  <% } %>
+
+  <hr>
+
+  <h3>Ajouter un commentaire</h3>
+  <form action="/article/<%= article.id %>/comment" method="POST">
+    <label>Nom :</label><br>
+    <input type="text" name="author"><br><br>
+
+    <label>Commentaire :</label><br>
+    <textarea name="text" rows="4" required></textarea><br><br>
+
+    <button type="submit">Publier</button>
+  </form>
+</body>
+</html>
