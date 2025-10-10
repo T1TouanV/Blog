@@ -161,3 +161,15 @@ connection.end();
 app.listen(PORT, () => {
   console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
 });
+
+//api
+app.get('/api/articles', (req, res) => {
+    const query = 'SELECT * FROM articles';
+    connection.query(query, (error, results) => {
+        if (error) {
+            console.error('Erreur lors de la récupération des articles:', error);
+            return res.status(500).json({ error: 'Erreur serveur.' });
+        }
+        res.json(results);
+    });
+});
