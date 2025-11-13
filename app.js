@@ -4,14 +4,14 @@ const path = require("path");
 const bodyParser = require("body-parser");
 
 const app = express();
-const PORT = 3000;
+const PORT = 10030;
 const mysql = require('mysql')
 
 var connection = mysql.createConnection({
     host : '192.168.4.1',
     user : 'sqltvalette',
-    password : 'savary',
-    database : 'tvalette_test',
+    password : 'savary85*',
+    database : 'tvalette_blog',
     ssl : {
       rejectUnauthorized: false
     }
@@ -157,14 +157,10 @@ app.get("/dislike/:id", (req, res) => {
 
 connection.end();
 
-// Lancer serveur
-app.listen(PORT, () => {
-  console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
-});
 
 //api
 app.get('/api/articles', (req, res) => {
-    const query = 'SELECT * FROM articles';
+    const query = 'SELECT * FROM article';
     connection.query(query, (error, results) => {
         if (error) {
             console.error('Erreur lors de la récupération des articles:', error);
@@ -172,4 +168,9 @@ app.get('/api/articles', (req, res) => {
         }
         res.json(results);
     });
+});
+
+// Lancer serveur
+app.listen(PORT, () => {
+  console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
 });
